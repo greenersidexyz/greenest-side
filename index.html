@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>greenerside, a design partner</title>
   <meta name="description" content="Decks, reports and corporate collateral for finance, law and professional services firms in Tampa Bay.">
+  <script>
+    if (!sessionStorage.getItem("greenerside-intro-seen")) {
+      document.documentElement.classList.add("intro");
+      sessionStorage.setItem("greenerside-intro-seen", "true");
+    }
+  </script>
+  <link rel="preload" href="assets/fonts/ABCArealSuperfamilyVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <main class="page">
+  <main class="page page--intro">
     <header class="split"><span>greenerside</span><span class="muted">a design partner.</span></header>
 
     <section class="stack">
-      <h1 class="headline">No managing a designer.<br>No hiring overhead.<br>Just sharp work at your call.</h1>
+      <h1 class="headline"><span>No managing a designer.</span><span>No hiring overhead.</span><span>Just sharp work at your call.</span></h1>
       <p class="muted">Decks, reports and corporate collateral for finance, law and professional services firms in Tampa Bay.</p>
       <div class="actions">
         <a class="button" href="https://cal.com/greenerside.xyz/15min">Book a 15-minute call</a>
@@ -23,8 +30,8 @@
     <section class="section">
       <h2 class="label">Work</h2>
       <ul class="work">
-        <li><a href="project.html"><span>Investor update</span><span>Deck</span></a></li>
-        <li><a href="project.html"><span>Annual report</span><span>Report</span></a></li>
+        <li><a href="meridian.html"><span>Meridian Capital - Investor Update</span><span>Deck</span></a></li>
+        <li><a href="signal.html"><span>Signal - Annual Report</span><span>Report</span></a></li>
         <li><a href="project.html"><span>Pitch deck</span><span>Deck</span></a></li>
         <li><a href="project.html"><span>Proposal</span><span>Document</span></a></li>
         <li><a href="project.html"><span>Letterhead</span><span>Stationery</span></a></li>
