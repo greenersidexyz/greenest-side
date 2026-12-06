@@ -76,28 +76,13 @@
 }
 
 @keyframes page-reveal {
-  from { opacity: 0; }
-}
-
-@view-transition {
-  navigation: auto;
-}
-
-@keyframes page-transition-out {
-  to { opacity: 0; }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes page-transition-in {
   from { opacity: 0; }
 }
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: .2s;
-  animation-timing-function: ease-out;
-}
-::view-transition-old(root) { animation-name: page-transition-out; }
-::view-transition-new(root) { animation-name: page-transition-in; }
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -120,6 +105,7 @@ a:focus-visible { outline: var(--focus-ring); outline-offset: var(--space-1); }
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
+  animation: page-transition-in .3s ease-out both;
 }
 .page--project {
   max-width: calc(var(--width-media) + var(--gutter) * 2);
@@ -139,13 +125,9 @@ a:focus-visible { outline: var(--focus-ring); outline-offset: var(--space-1); }
   letter-spacing: var(--tracking-tight);
 }
 .page--intro .headline span { display: block; }
-html.intro .page--intro .headline span { animation: page-reveal .22s ease-out both; }
-html.intro .page--intro .headline span:nth-child(2) { animation-delay: .06s; }
-html.intro .page--intro .headline span:nth-child(3) { animation-delay: .12s; }
-html.intro .page--intro > :not(:nth-child(2)),
-html.intro .page--intro > :nth-child(2) > :not(.headline) {
-  animation: page-reveal .22s ease-out .2s both;
-}
+html.intro .page--intro .headline { animation: page-reveal .4s ease-out both; }
+html.intro .page--intro > :nth-child(2) > :not(.headline) { animation: page-reveal .4s ease-out .32s both; }
+html.intro .page--intro > :not(:nth-child(2)) { animation: page-reveal .4s ease-out .68s both; }
 .label { font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--color-text-muted); }
 .title { font-size: var(--text-sm); font-weight: var(--weight-medium); }
 
@@ -227,13 +209,10 @@ img.media {
 .project-end { justify-content: space-between; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.intro .page--intro .headline span,
-  html.intro .page--intro > :not(:nth-child(2)),
-  html.intro .page--intro > :nth-child(2) > :not(.headline) {
-    animation: none;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  .page { animation: none; }
+  html.intro .page--intro .headline,
+  html.intro .page--intro > :nth-child(2) > :not(.headline),
+  html.intro .page--intro > :not(:nth-child(2)) {
     animation: none;
   }
 }
